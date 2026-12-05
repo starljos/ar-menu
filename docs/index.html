@@ -36,6 +36,12 @@
       <div class="desc">${d.desc}</div><div class="ar">▶ zobacz w 3D na swoim stole</div></div>`;
     list.appendChild(a);
   }
+  // Last AR attempt (written by dish.html), so a failed hand-off that lands here is still visible.
+  try {
+    const l = JSON.parse(localStorage.getItem('arlog') || '[]');
+    if (l.length) { const p = document.createElement('pre'); p.style.cssText = 'font-size:11px;white-space:pre-wrap;opacity:.6';
+      p.textContent = 'Ostatnia próba AR:\n' + l.slice(-6).join('\n'); document.querySelector('.wrap').appendChild(p); }
+  } catch (e) {}
 </script>
 </body>
 </html>

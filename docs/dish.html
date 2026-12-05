@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Danie w AR</title>
+<script type="module" src="https://ajax.googleapis.com/ajax/libs/model-viewer/4.0.0/model-viewer.min.js"></script>
+<script src="dishes.js"></script>
+<style>
+  html, body { margin: 0; height: 100%; font-family: system-ui, sans-serif; background: #1d1412; color: #f4ece4; }
+  header { padding: 12px 16px; }
+  header a { color: #e8a598; text-decoration: none; font-size: 14px; }
+  h1 { margin: 6px 0 2px; font-size: 22px; }
+  .meta { font-size: 14px; opacity: .8; }
+  model-viewer { width: 100%; height: 62vh; background: radial-gradient(#4a302a, #1d1412); }
+  .ar-btn { position: absolute; left: 50%; bottom: 18px; transform: translateX(-50%); border: 0; border-radius: 999px;
+    background: #c62828; color: #fff; font-size: 18px; font-weight: 700; padding: 14px 26px; box-shadow: 0 4px 16px #0008; }
+  .hint { padding: 10px 16px; font-size: 13px; opacity: .75; }
+  .hint a { color: #e8a598; }
+  .note { padding: 0 16px 16px; font-size: 12px; opacity: .5; }
+</style>
+</head>
+<body>
+<header>
+  <a href="./">← menu</a>
+  <h1 id="name">…</h1>
+  <div class="meta"><span id="price"></span> · prawdziwy rozmiar: <span id="size"></span></div>
+</header>
+<model-viewer id="mv" ar ar-modes="scene-viewer webxr quick-look" ar-scale="fixed" ar-placement="floor"
+  camera-controls auto-rotate shadow-intensity="1" exposure="1.1" camera-orbit="30deg 60deg auto">
+  <button slot="ar-button" class="ar-btn">📱 Postaw na stole</button>
+</model-viewer>
+<div class="hint">Wyceluj telefon w stół, powoli przesuń, aż pojawi się talerz. Rozmiar jest stały (1:1).
+  Nie działa przycisk? <a id="sv">Otwórz w Scene Viewer</a></div>
+<div class="note">Nieoficjalne demo koncepcji (prototyp). Modele to placeholdery w realnym rozmiarze.</div>
+<script>
+  const id = new URLSearchParams(location.search).get('d') || 'golonka';
+  const d = DISHES[id] || DISHES.golonka;
+  const glb = new URL('models/' + id + '.glb', location.href).href;
+  document.title = d.name + ' – AR';
+  document.getElementById('name').textContent = d.name;
+  document.getElementById('price').textContent = d.price;
+  document.getElementById('size').textContent = d.size;
+  const mv = document.getElementById('mv');
+  mv.src = glb; mv.alt = d.name;
+  document.getElementById('sv').href = 'intent://arvr.google.com/scene-viewer/1.0?file=' + encodeURIComponent(glb) +
+    '&mode=ar_preferred&resizable=false&title=' + encodeURIComponent(d.name) +
+    '#Intent;scheme=https;package=com.google.android.googlequicksearchbox;action=android.intent.action.VIEW;S.browser_fallback_url=' +
+    encodeURIComponent(location.href) + ';end;';
+</script>
+</body>
+</html>

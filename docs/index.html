@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Menu AR – demo</title>
+<script src="dishes.js"></script>
+<style>
+  body { margin: 0; font-family: Georgia, serif; background: #f4ece0; color: #2a1a14; }
+  .wrap { max-width: 720px; margin: 0 auto; padding: 16px; }
+  h1 { font-size: 30px; margin: 8px 0 0; color: #a31f1f; letter-spacing: 1px; }
+  .sub { font-family: system-ui, sans-serif; font-size: 13px; opacity: .7; margin-bottom: 18px; }
+  .dish { display: flex; gap: 14px; align-items: center; border-top: 1px dashed #a31f1f66; padding: 14px 0; text-decoration: none; color: inherit; }
+  .dish img { width: 96px; height: 96px; flex: none; background: #fff; padding: 4px; border-radius: 6px; }
+  .row { display: flex; justify-content: space-between; gap: 8px; font-size: 19px; font-weight: bold; }
+  .price { white-space: nowrap; color: #a31f1f; }
+  .desc { font-size: 14px; margin-top: 4px; }
+  .ar { font-family: system-ui, sans-serif; font-size: 12px; margin-top: 6px; color: #a31f1f; font-weight: 600; }
+  .note { font-family: system-ui, sans-serif; font-size: 12px; opacity: .55; margin-top: 18px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>Dania główne</h1>
+  <div class="sub">Demo menu AR na podstawie karty restauracji Czerwony Wieprz (Warszawa). Zeskanuj QR obok dania albo dotknij pozycji.</div>
+  <div id="list"></div>
+  <div class="note">Nieoficjalny prototyp koncepcji, niezwiązany z restauracją. Modele 3D to placeholdery w realnym rozmiarze.</div>
+</div>
+<script>
+  const list = document.getElementById('list');
+  for (const [id, d] of Object.entries(DISHES)) {
+    const a = document.createElement('a');
+    a.className = 'dish'; a.href = 'dish.html?d=' + id;
+    a.innerHTML = `<img src="qr/${id}.svg" alt="QR"><div style="flex:1"><div class="row"><span>${d.name}</span><span class="price">${d.price}</span></div>
+      <div class="desc">${d.desc}</div><div class="ar">▶ zobacz w 3D na swoim stole</div></div>`;
+    list.appendChild(a);
+  }
+</script>
+</body>
+</html>

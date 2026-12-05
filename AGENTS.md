@@ -45,6 +45,27 @@ node validate.mjs       # Khronos glTF validator: must report 0 errors
 The validator matters: three.js renders files Scene Viewer refuses ("couldn't load
 object"). The first build had zero-length normals that only the validator caught.
 
+### Realistic models from a photo (2026-12-05)
+
+Marek asked for realistic models after the placeholders worked. Without a Sketchfab login
+(the vm-ai profile has none; its download API needs a token) the path that worked is:
+a CC-licensed photo of the dish from Wikimedia Commons -> the public TRELLIS Space on
+Hugging Face (`tools/gen/trellis.py name=photo.jpg`, about 45 s, textured GLB) ->
+`node tools/fit-model.mjs in.glb docs/models/<id>.glb <food width m> --plate 0.27`, which
+makes the flat axis vertical, scales to real size, sets it on the table and adds a white
+plate (TRELLIS's background removal cuts a patterned plate away) -> `validate.mjs`.
+Credit the photo in `dishes.js` (`credit`), as CC BY requires.
+
+- Pierogi: from "Pierogi ruskie ze skwarkami - 2026.08.19.jpg" (Aw58, CC BY 4.0).
+- Anonymous ZeroGPU quota on Hugging Face ran out after one model ("Try again in
+  23:59"); `stabilityai/stable-fast-3d` (`tools/gen/sf3d.py`) failed the same moment.
+  More needs a Hugging Face token (a free account gives more quota), the next day, or
+  Sketchfab scans downloaded from a signed-in profile (candidates: "Schweinhaxe"
+  `7cffbabb5a144699836235ffdaa76c07`, Standard licence; "Chicken Cutlet 03 —
+  Photogrammetry" `87f45fcd68eb4a1494775818a05962e1`, CC BY).
+- Photos picked for the other two: `Golonka_Poznan.JPG` (MOs810, CC BY-SA 4.0) and
+  `Kotlet_Schabowy.jpg` (Dmitry Dzema, CC BY-SA 4.0).
+
 A new dish: add it to `dishes.js`, to the list in `build-qr.mjs`, and a model in
 `build-models.mjs` (or drop a real-scale GLB into `docs/models/`).
 

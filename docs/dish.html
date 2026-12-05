@@ -45,6 +45,7 @@
   <a id="b3">Plan D: zwykły link do Scene Viewer</a>
 </div>
 <div class="diag" id="diag">diagnostyka…</div>
+<div class="note" id="credit"></div>
 <div class="note">Nieoficjalne demo koncepcji (prototyp). Modele to placeholdery w realnym rozmiarze.</div>
 <script>
   const id = new URLSearchParams(location.search).get('d') || 'golonka';
@@ -57,6 +58,7 @@
   document.getElementById('size').textContent = d.size;
   const mv = document.getElementById('mv');
   mv.src = glb; mv.alt = d.name;
+  document.getElementById('credit').textContent = d.credit || '';
 
   // Diagnostics: kept in localStorage so a failed hand-off that lands back on the menu still shows it.
   const diag = document.getElementById('diag');

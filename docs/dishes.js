@@ -14,6 +14,7 @@ window.DISHES = {
     name: 'Pierogi ukraińskie', price: '44,90 zł',
     desc: 'Ręcznie lepione, z wiejskim twarogiem i ziemniakami, okraszone duszoną cebulą.',
     size: 'talerz 27 cm',
+    credit: 'Model 3D wygenerowany (TRELLIS) ze zdjęcia „Pierogi ruskie ze skwarkami” – Aw58, CC BY 4.0, Wikimedia Commons',
   },
 };
 window.SITE = 'https://starljos.github.io/ar-menu/';

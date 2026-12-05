@@ -9,6 +9,11 @@ const OUT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../docs/
 
 function addMesh(doc, scene, buffer, geo, color, { rough = 0.6, name = 'part', double = false } = {}) {
   geo.computeVertexNormals();
+  const n = geo.attributes.normal.array; // degenerate spots (lathe axis, poles) give zero normals: glTF wants unit length
+  for (let i = 0; i < n.length; i += 3) {
+    const l = Math.hypot(n[i], n[i + 1], n[i + 2]);
+    if (!(l > 1e-6)) { n[i] = 0; n[i + 1] = 1; n[i + 2] = 0; } else { n[i] /= l; n[i + 1] /= l; n[i + 2] /= l; }
+  }
   const pos = doc.createAccessor().setType('VEC3').setArray(new Float32Array(geo.attributes.position.array)).setBuffer(buffer);
   const nor = doc.createAccessor().setType('VEC3').setArray(new Float32Array(geo.attributes.normal.array)).setBuffer(buffer);
   const prim = doc.createPrimitive().setAttribute('POSITION', pos).setAttribute('NORMAL', nor);

@@ -13,5 +13,8 @@
     "@gltf-transform/core": "^4.5.1",
     "qrcode": "^1.5.4",
     "three": "^0.187.0"
+  },
+  "devDependencies": {
+    "gltf-validator": "^2.0.0-dev.3.10"
   }
 }

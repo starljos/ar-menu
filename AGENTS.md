@@ -39,7 +39,11 @@ scans of the actual dishes. Keep everything hardcoded until he asks for more.
 cd tools; npm install
 node build-models.mjs   # docs/models/*.glb
 node build-qr.mjs       # docs/qr/*
+node validate.mjs       # Khronos glTF validator: must report 0 errors
 ```
+
+The validator matters: three.js renders files Scene Viewer refuses ("couldn't load
+object"). The first build had zero-length normals that only the validator caught.
 
 A new dish: add it to `dishes.js`, to the list in `build-qr.mjs`, and a model in
 `build-models.mjs` (or drop a real-scale GLB into `docs/models/`).

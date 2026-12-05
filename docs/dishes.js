@@ -17,5 +17,29 @@ window.DISHES = {
     v: 2,
     credit: 'Model 3D wygenerowany (TRELLIS) ze zdjęcia „Pierogi ruskie ze skwarkami” – Aw58, CC BY 4.0, Wikimedia Commons',
   },
+  kaczka: {
+    name: 'Kaczka po polsku a’la Czerwony Wieprz', price: '89,50 zł',
+    desc: 'Pół kaczki berberyjskiej z sosem z polskich wiśni, pieczonym jabłkiem i duszonymi buraczkami.',
+    size: 'talerz 30 cm',
+    credit: 'Model poglądowy (pieczony kurczak): „Roast chicken” – daidaiaoko, CC BY 4.0, Sketchfab (przez Objaverse)',
+  },
+  creme: {
+    name: 'Crème brûlée', price: '32,50 zł',
+    desc: 'Wg starofrancuskiej receptury, na wiejskich jajkach i tartej wanilii, zapiekany pod palonym karmelem.',
+    size: 'kokilka 12 cm',
+    credit: 'Model: „Crème brûlée” – Loïc Norgeot, CC BY 4.0, Sketchfab (przez Objaverse)',
+  },
+  melba: {
+    name: 'Lody Melba', price: '29,90 zł',
+    desc: 'Lody waniliowe, brzoskwinie, bita śmietana, sos truskawkowy. Kultowy deser z kawiarni Hortex-u.',
+    size: 'pucharek 11 cm, 23 cm wysokości',
+    credit: 'Model poglądowy: „Ice Cream Sundae” – Discover, CC BY 4.0, Sketchfab (przez Objaverse)',
+  },
+  tort: {
+    name: 'Tort bezowy „Gwiazda Fidela” – w całości', price: '245,00 zł',
+    desc: 'Beza migdałowa z kremem waniliowym z nutą rumu Havana Club, na truskawkowej gwieździe. 8 porcji, tylko na wynos.',
+    size: 'patera 30 cm',
+    credit: 'Model poglądowy: „Fruit Cream Cake” – Francesco Coldesina, CC BY 4.0, Sketchfab (przez Objaverse)',
+  },
 };
 window.SITE = 'https://starljos.github.io/ar-menu/';

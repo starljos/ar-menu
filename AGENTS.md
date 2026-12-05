@@ -66,6 +66,22 @@ Credit the photo in `dishes.js` (`credit`), as CC BY requires.
 - Photos picked for the other two: `Golonka_Poznan.JPG` (MOs810, CC BY-SA 4.0) and
   `Kotlet_Schabowy.jpg` (Dmitry Dzema, CC BY-SA 4.0).
 
+### Ready-made models without a login: Objaverse (2026-12-05)
+
+Objaverse (`huggingface.co/datasets/allenai/objaverse`, public, no token) mirrors about
+800k CC-licensed Sketchfab models up to about 2022 as GLB. Find candidates with the
+public Sketchfab search API (`downloadable=true`, sorted by likes), keep the uids that
+appear in `object-paths.json.gz`, download `resolve/main/<path>`. Newer uploads (the
+"Schweinhaxe" scan, the 2023 cutlet scans) are not in it.
+
+Ready models come with floors and tables and in any unit: `fit-model.mjs <in> <out>
+<width> --keep --drop "<floor regex>" --ref "<plate or glass node>" --tex 1024`
+(`inspect-nodes.mjs` lists node names and sizes). Spec/gloss materials are converted to
+metal/rough for Scene Viewer. Used so far (all CC BY 4.0, credited on the page):
+kaczka = "Roast chicken" (daidaiaoko, a stand-in), creme = "Crème brûlée" (Loïc
+Norgeot), melba = "Ice Cream Sundae" (Discover), tort = "Fruit Cream Cake" (Francesco
+Coldesina). Melba is 10 MB (150 meshes); simplify it if it loads slowly.
+
 A new dish: add it to `dishes.js`, to the list in `build-qr.mjs`, and a model in
 `build-models.mjs` (or drop a real-scale GLB into `docs/models/`).
 

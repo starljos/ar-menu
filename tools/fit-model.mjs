@@ -1,17 +1,31 @@
 // Fits a generated GLB to real size: the thinnest axis becomes up, the widest horizontal
 // extent is scaled to <width_m>, the model is centred and set on the table (min Y = 0).
 // Usage: node fit-model.mjs <in.glb> <out.glb> <width_m> [--flip] [--rotx deg] [--rotz deg]
+//   --keep            keep the model's own up axis (ready-made models are already Y-up)
+//   --drop <regex>    remove mesh nodes whose name matches (backdrops, floors, tables)
+//   --ref <regex>     scale so the nodes matching it (e.g. the plate) are <width_m> across
+//   --tex <px>        resize textures to at most px (needs sharp); --plate <m> adds a plate
 import { NodeIO } from '@gltf-transform/core';
-import { getBounds } from '@gltf-transform/functions';
+import { getBounds, prune, dedup, metalRough, textureCompress } from '@gltf-transform/functions';
+import sharp from 'sharp';
 import { ALL_EXTENSIONS } from '@gltf-transform/extensions';
 import * as THREE from 'three';
 
 const [inp, out, widthArg, ...flags] = process.argv.slice(2);
 const width = Number(widthArg);
 const flag = n => { const i = flags.indexOf(n); return i < 0 ? null : (flags[i + 1] && !flags[i + 1].startsWith('--') ? Number(flags[i + 1]) : true); };
+const sflag = n => { const i = flags.indexOf(n); return i < 0 ? null : flags[i + 1]; };
 const io = new NodeIO().registerExtensions(ALL_EXTENSIONS);
 const doc = await io.read(inp);
 const scene = doc.getRoot().getDefaultScene() || doc.getRoot().listScenes()[0];
+if (sflag('--drop')) {
+  const re = new RegExp(sflag('--drop'), 'i');
+  for (const n of doc.getRoot().listNodes()) if (n.getMesh() && re.test(n.getName())) { console.log('drop', n.getName()); n.dispose(); }
+}
+// Scene Viewer wants metal/rough PBR; convert spec/gloss materials.
+if (doc.getRoot().listExtensionsUsed().some(e => e.extensionName === 'KHR_materials_pbrSpecularGlossiness')) await doc.transform(metalRough());
+await doc.transform(prune(), dedup());
+if (flag('--tex')) await doc.transform(textureCompress({ encoder: sharp, resize: [flag('--tex'), flag('--tex')] }));
 
 // Wrap everything in one root node we can transform.
 const root = doc.createNode('fit');
@@ -29,7 +43,7 @@ let b = getBounds(scene);
 let size = b.max.map((v, i) => v - b.min[i]);
 let rot = [0, 0, 0, 1];
 // Auto: make the thinnest axis vertical (a plate photographed from above is flat).
-const thin = size.indexOf(Math.min(...size));
+const thin = flag('--keep') ? 1 : size.indexOf(Math.min(...size));
 if (thin === 0) rot = q('z', 90); else if (thin === 2) rot = q('x', -90);
 if (flag('--rotx')) rot = mul(q('x', flag('--rotx')), rot);
 if (flag('--rotz')) rot = mul(q('z', flag('--rotz')), rot);
@@ -37,7 +51,15 @@ if (flag('--flip')) rot = mul(q('x', 180), rot);
 root.setRotation(rot);
 
 b = getBounds(scene); size = b.max.map((v, i) => v - b.min[i]);
-const s = width / Math.max(size[0], size[2]);
+let refB = b;
+if (sflag('--ref')) {
+  const re = new RegExp(sflag('--ref'), 'i');
+  const hits = doc.getRoot().listNodes().filter(n => n.getMesh() && re.test(n.getName()));
+  if (!hits.length) throw new Error('no node matches --ref');
+  refB = { min: [Infinity, Infinity, Infinity], max: [-Infinity, -Infinity, -Infinity] };
+  for (const n of hits) { const nb = getBounds(n); for (let i = 0; i < 3; i++) { refB.min[i] = Math.min(refB.min[i], nb.min[i]); refB.max[i] = Math.max(refB.max[i], nb.max[i]); } }
+}
+const s = width / Math.max(refB.max[0] - refB.min[0], refB.max[2] - refB.min[2]);
 root.setScale([s, s, s]);
 b = getBounds(scene);
 const c = [(b.min[0] + b.max[0]) / 2, b.min[1], (b.min[2] + b.max[2]) / 2];

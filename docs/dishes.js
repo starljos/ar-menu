@@ -1,5 +1,11 @@
 // Hardcoded PoC data. Names and prices from the restaurant's public menu (March 2026).
 window.DISHES = {
+  burger: {
+    name: 'Burger z frytkami – prawdziwy skan', price: 'test',
+    desc: 'Zeskanowany telefonem (RealityScan) w restauracji 5.12.2026. Tak wyglądałoby każde danie z karty.',
+    size: 'talerz ok. 27 cm (skala przyjęta, nie zmierzona)',
+    credit: 'Skan: Marek, RealityScan. Talerz wycięty ze stołu i wyskalowany automatycznie (tools/crop-scan.mjs).',
+  },
   golonka: {
     name: 'Golonka Ericha', price: '74,90 zł',
     desc: 'Pieczona w piecu, w bawarskim sosie karmelowo-piwnym, z zasmażaną kapustą.',

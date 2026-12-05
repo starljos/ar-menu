@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
 <title>Menu AR – demo</title>
-<script src="dishes.js?v=5"></script>
+<script src="dishes.js?v=6"></script>
 <style>
   body { margin: 0; font-family: Georgia, serif; background: #f4ece0; color: #2a1a14; }
   .wrap { max-width: 720px; margin: 0 auto; padding: 16px; }
@@ -31,7 +31,7 @@
   const list = document.getElementById('list');
   for (const [id, d] of Object.entries(DISHES)) {
     const a = document.createElement('a');
-    a.className = 'dish'; a.href = 'dish.html?d=' + id + '&v=5';
+    a.className = 'dish'; a.href = 'dish.html?d=' + id + '&v=6';
     a.innerHTML = `<img src="qr/${id}.svg" alt="QR"><div style="flex:1"><div class="row"><span>${d.name}</span><span class="price">${d.price}</span></div>
       <div class="desc">${d.desc}</div><div class="ar">▶ zobacz w 3D na swoim stole</div></div>`;
     list.appendChild(a);

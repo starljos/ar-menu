@@ -82,6 +82,25 @@ kaczka = "Roast chicken" (daidaiaoko, a stand-in), creme = "Crème brûlée" (Lo
 Norgeot), melba = "Ice Cream Sundae" (Discover), tort = "Fruit Cream Cake" (Francesco
 Coldesina). Melba is 10 MB (150 meshes); simplify it if it loads slowly.
 
+### Real scans from the restaurant (RealityScan, 2026-12-05)
+
+The target pipeline. Marek scanned a burger with RealityScan on his phone and put the
+export (`model.glb` + 8K diffuse/normal JPGs, in a zip) in his Google Drive folder `3d`.
+This session had no Drive connector and no Drive mount on kuna-ai; the vm-ai Chrome
+profile is signed in to Drive, so the file came down through it into `~/Downloads`.
+
+`node tools/crop-scan.mjs model.glb docs/models/<id>.glb --scale s [--radius r --dx --dz]`
+fits the table plane (RANSAC), levels the scan, keeps the plate inside a circle, centres
+it on y=0 and shrinks textures to 2K (8K textures are too big for phones).
+
+- **The scan was not metric**: about 2.1x too big (a 56 cm plate, a 26 cm bun). Check it
+  on a top-down height map (plate and bun outlines against a 5 cm grid) and scale to a
+  known size; without a measurement a standard 27 cm plate was assumed (`--scale 0.48`,
+  bun then 12 cm). Ask for the plate diameter at the next scan.
+- The automatic plate radius (97th percentile of points above the table) caught table
+  noise; the circle was set by hand from the height map (`--radius 0.285 --dx -0.01
+  --dz 0.04`, in the scan's own units).
+
 A new dish: add it to `dishes.js`, to the list in `build-qr.mjs`, and a model in
 `build-models.mjs` (or drop a real-scale GLB into `docs/models/`).
 

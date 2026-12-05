@@ -74,3 +74,7 @@ A new dish: add it to `dishes.js`, to the list in `build-qr.mjs`, and a model in
 Desktop can show the page and the 3D render (the AR button is hidden where AR is not
 supported, which includes desktop and headless Chrome). AR placement can only be checked
 on a phone. Recording and how-to: `docs/howto/`.
+
+Phones cache files for up to 10 minutes (GitHub Pages `max-age=600`) and the GLB URL
+never changed, so a new model did not show. Bump `v` on the dish in `dishes.js` when its
+model changes, and the `?v=` on `dishes.js` and the menu links when the pages change.
